@@ -154,7 +154,7 @@ endmodule
 // =============================================================================
 // Top level
 // =============================================================================
-module adder64 (
+module adder64_ling_sp4 (
     input  wire [63:0] a,
     input  wire [63:0] b,
     input  wire        cin,
@@ -267,5 +267,44 @@ module adder64 (
 
     // ---------------- Carry out: c64 = t63 & H[63:0] ------------------------
     assign cout = (a[63] | b[63]) & hv[6*NG+NG-1];
+
+endmodule
+
+/* Sequential Wrapper for Top-Level Integration */
+module adder64(
+    input wire [63:0] a,
+    input wire [63:0] b,
+    input wire cin,
+    input wire clk,
+    input wire reset_n,
+    input wire start,
+    output wire [63:0] sum,
+    output wire cout,
+    output reg done
+);
+
+    reg [63:0] a_r, b_r;
+    reg cin_r;
+
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n) begin
+            done <= 1'b0;
+            a_r <= 64'b0;
+            b_r <= 64'b0;
+            cin_r <= 1'b0;
+        end
+        else begin
+            done <= start;
+            if (start) begin
+                a_r <= a;
+                b_r <= b;
+                cin_r <= cin;
+            end
+        end
+    end
+
+    adder64_ling_sp4 my_adder(.a(a_r), .b(b_r), .cin(cin_r), .sum(sum), .cout(cout));
+
+    // Register output? TBD
 
 endmodule
