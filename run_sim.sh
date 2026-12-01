@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 
 echo "Compiling design..."
 
-verilator --binary --timing \
+verilator --binary --timing --trace \
     --top-module top_tb \
     -Wno-fatal \
     -j 4 \
@@ -16,4 +16,4 @@ verilator --binary --timing \
 
 echo "Running simulation..."
 
-./obj_dir/Vtop_tb | tee simulation.log
+./obj_dir/Vtop_tb "$@" | tee simulation.log
