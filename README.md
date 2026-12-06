@@ -1,27 +1,16 @@
-ECE M216A FINAL PROJECT - FALL 2026
-Aki Subramaniam, Jerry Huang, Jessie Chan, Emma Cao
+# ECE M216A Final Project — Fall 2026
 
-The full list of deliverables are listed below: 
-1. Complete synthesizable Verilog RTL for both baseline and optimized designs
+**Team:** Aki Subramaniam, Jerry Huang, Jessie Chan, Emma Cao
 
-Can be found in the top level directory.
+## Deliverables
 
-2. (a) self-checking testbench and (b) simulation results
-
-Self-checking testbench: tests/top_tb.v
-
-Simulation results: synthesis/power.vcd
-
-3. Synthesis scripts and timing constraints
-
-Synthesis scripts: synthesis/scripts
-
-Timing constraints: 
-Baseline: synthesis/outputs/baseline/Project_Top_v1_baseline.sdc
-Optimized: synthesis/outputs/optimized/Project_Top_v10_cia_adder_opt_high_inc_fanout16_reduced_voltage.sdc
-
-4. Baseline and optimized PPA reports
-
-Baseline: synthesis/reports/baseline
-Optimized: synthesis/reports/optimized
-
+| # | Deliverable | Location |
+|---|---|---|
+| 1 | Synthesizable Verilog RTL (baseline and optimized) | Top-level directory |
+| 2a | Self-checking testbench | `tests/top_tb.v` |
+| 2b | Simulation results | `synthesis/power.vcd` |
+| 3 | Synthesis scripts | `synthesis/scripts/` |
+| 3 | Timing constraints — baseline | `synthesis/outputs/baseline/Project_Top_v1_baseline.sdc` |
+| 3 | Timing constraints — optimized | `synthesis/outputs/optimized/Project_Top_v10_cia_adder_opt_high_inc_fanout16_reduced_voltage.sdc` |
+| 4 | PPA reports — baseline | `synthesis/reports/baseline/` |
+| 4 | PPA reports — optimized | `synthesis/reports/optimized/` |
