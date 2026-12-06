@@ -59,32 +59,48 @@ initial begin
     stall_cycles = 0;
 
     reset_dut;
-    test_alu;
-    test_adder;
-    test_regfile;
-    test_fifo;
-    test_backpressure;
-    test_wakeup;
-    test_consecutive;
-    test_reset;
-    test_random;
 
+    if ($test$plusargs("POWER")) begin
+        // Power evaluation
+        $dumpfile("power.vcd");
+        $dumpvars(0, uut);
 
-    drain;
-    $display("----------------------------------------");
-    $display("FIFO Coverage Summary");
-    $display("----------------------------------------");
-    $display("Simultaneous push/pop:      %0d", simultaneous_count);
-    $display("Simultaneous push/pop full: %0d", full_pop_push_count);
-    $display("Read pointer wraparounds:   %0d", rd_wrap_count);
-    $display("Write pointer wraparounds:  %0d", wr_wrap_count);
-    $display("----------------------------------------");
-    $display("Total requests accepted:    %0d", total_reqs_sent);
-    $display("Total responses verified:   %0d", total_resps_rcvd);
-    $display("----------------------------------------");
-    $display("All tests passed! Total verified responses: %0d", total_resps_rcvd);
+        test_power;
+
+        $display("Power evaluation complete");
+    end else begin
+        // Functional verification
+        test_alu;
+        test_adder;
+        test_regfile;
+        test_fifo;
+        test_backpressure;
+        test_wakeup;
+        test_consecutive;
+        test_reset;
+        test_random;
+
+        drain;
+
+        $display("----------------------------------------");
+        $display("FIFO Coverage Summary");
+        $display("----------------------------------------");
+        $display("Simultaneous push/pop:      %0d", simultaneous_count);
+        $display("Simultaneous push/pop full: %0d", full_pop_push_count);
+        $display("Read pointer wraparounds:   %0d", rd_wrap_count);
+        $display("Write pointer wraparounds:  %0d", wr_wrap_count);
+        $display("----------------------------------------");
+        $display("Total requests accepted:    %0d", total_reqs_sent);
+        $display("Total responses verified:   %0d", total_resps_rcvd);
+        $display("----------------------------------------");
+        $display("All tests passed! Total verified responses: %0d", total_resps_rcvd);
+    end
+
     $finish;
 end
+
+
+
 
 //reference models
 function [15:0] alu_expected;
@@ -462,6 +478,60 @@ task test_random;
             send_req(u, op, a, b, addr, cin, wr_en);
         end
         quiet;
+    end
+endtask
+
+task test_power;
+    integer n;
+    integer power_seed;
+    reg [2:0] op;
+    reg [63:0] a, b;
+    reg [3:0] addr;
+    reg cin, wr_en;
+
+    time start_time, end_time;
+    integer elapsed_cycles;
+    integer start_responses, completed_requests;
+
+    begin
+        $display("Power evaluation (300 requests)");
+
+        power_seed = 14523;
+
+        start_time = $time;
+        start_responses = total_resps_rcvd;
+        for (n = 0; n < 100; n = n + 1) begin
+            // ALU: cycle through opcodes 0-7
+            op = n % 8;
+            a = {$random(power_seed), $random(power_seed)};
+            b = {$random(power_seed), $random(power_seed)};
+
+            send_req(ALU, op, a, b, 4'd0, 1'b0, 1'b0);
+
+            // ADD: random operands and carry-in
+            a = {$random(power_seed), $random(power_seed)};
+            b = {$random(power_seed), $random(power_seed)};
+            cin = $random(power_seed);
+
+            send_req(ADD, 3'd0, a, b, 4'd0, cin, 1'b0);
+
+            // REG: alternate writes and reads
+            a = {$random(power_seed), $random(power_seed)};
+            addr = $random(power_seed);
+            wr_en = (n % 2 == 0);
+
+            send_req(REG, 3'd0, a, 64'd0, addr, 1'b0, wr_en);
+        end
+
+        drain;
+        end_time = $time;
+
+        elapsed_cycles = (end_time - start_time) / (2 * HALF_CLK);
+        completed_requests = total_resps_rcvd - start_responses;
+
+        $display("Completed requests: %0d", completed_requests);
+        $display("Elapsed cycles: %0d", elapsed_cycles);
+        $display("Measurement duration: %0t ps", end_time - start_time);
     end
 endtask
 

@@ -1,6 +1,7 @@
 # Verilator generated files
 obj_dir/
 simulation.log
+*.vcd
 
 # Synthesis related files
 *.tstamp
