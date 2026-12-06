@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Synthesizable Verilog RTL (baseline and optimized) | Top-level directory |
 | 2a | Self-checking testbench | `tests/top_tb.v` |
-| 2b | Simulation results | `synthesis/power.vcd` |
+| 2b | Simulation results | `results` |
 | 3 | Synthesis scripts | `synthesis/scripts/` |
 | 3 | Timing constraints — baseline | `synthesis/outputs/baseline/Project_Top_v1_baseline.sdc` |
 | 3 | Timing constraints — optimized | `synthesis/outputs/optimized/Project_Top_v10_cia_adder_opt_high_inc_fanout16_reduced_voltage.sdc` |
