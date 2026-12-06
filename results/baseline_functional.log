@@ -21,6 +21,6 @@ Total responses verified:   995
 ----------------------------------------
 All tests passed! Total verified responses: 995
 - tests/top_tb.v:99: Verilog $finish
-- S i m u l a t i o n   R e p o r t: Verilator 5.053 devel
-- Verilator: $finish at 10us; walltime 0.017 s; speed 605.816 us/s
-- Verilator: cpu 0.015 s on 1 threads; allocated 4 MB
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 10us; walltime 0.014 s; speed 748.428 us/s
+- Verilator: cpu 0.014 s on 1 threads; allocated 2 MB
