@@ -2,6 +2,10 @@
 obj_dir/
 simulation.log
 *.vcd
+obj_dir_*/
+
+!results/baseline_power.vcd
+!results/optimized_power.vcd
 
 # Synthesis related files
 *.tstamp
