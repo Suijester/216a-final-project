@@ -1,3 +1,8 @@
 # Verilator generated files
 obj_dir/
 simulation.log
+
+# Synthesis related files
+*.tstamp
+synthesis/fv/
+genus.*
