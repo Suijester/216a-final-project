@@ -28,7 +28,7 @@ set_db library [list $LIB_SLOW $LIB_FAST $LIB_IO]
 set DESIGN_NAME Project_Top
 set ADD_ON v10_cia_adder_opt_high_inc_fanout16_reduced_voltage
 # TODO: Set your verilog file.
-read_hdl -language v2001 [glob -nocomplain -directory ./.. adder64_cia.v ALU_v1_FU_SCALE_cia_alu_25p_dec.vg dispatcher.v fifo.v power_controller.v Project_Top.v reg_file_v1_FU_SCALE_cia_reg_file_100p_dec.vg]
+read_hdl -language v2001 [glob -directory ./.. adder64_cia.v ALU_v2_FU_SCALE_cia_alu_25p_dec.vg dispatcher.v fifo.v power_controller.v Project_Top.v reg_file_v2_FU_SCALE_cia_reg_file_100p_dec.vg]
 
 elaborate $DESIGN_NAME
 
