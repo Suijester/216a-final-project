@@ -1,6 +1,6 @@
 # ####################################################################
 
-#  Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Sun Dec 06 16:42:06 PST 2026
+#  Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Mon Dec 07 17:21:28 PST 2026
 
 # ####################################################################
 
@@ -30,6 +30,109 @@ set_load -pin_load 0.002 [get_ports {rdata[3]}]
 set_load -pin_load 0.002 [get_ports {rdata[2]}]
 set_load -pin_load 0.002 [get_ports {rdata[1]}]
 set_load -pin_load 0.002 [get_ports {rdata[0]}]
+group_path -weight 1.000000 -name cg_enable_group_clk -through [list \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST2/enable]  \
+  [get_pins RC_CG_HIER_INST2/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST3/enable]  \
+  [get_pins RC_CG_HIER_INST3/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST4/enable]  \
+  [get_pins RC_CG_HIER_INST4/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST5/enable]  \
+  [get_pins RC_CG_HIER_INST5/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST6/enable]  \
+  [get_pins RC_CG_HIER_INST6/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST7/enable]  \
+  [get_pins RC_CG_HIER_INST7/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST8/enable]  \
+  [get_pins RC_CG_HIER_INST8/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST9/enable]  \
+  [get_pins RC_CG_HIER_INST9/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST10/enable]  \
+  [get_pins RC_CG_HIER_INST10/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST11/enable]  \
+  [get_pins RC_CG_HIER_INST11/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST12/enable]  \
+  [get_pins RC_CG_HIER_INST12/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST13/enable]  \
+  [get_pins RC_CG_HIER_INST13/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST14/enable]  \
+  [get_pins RC_CG_HIER_INST14/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST15/enable]  \
+  [get_pins RC_CG_HIER_INST15/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST16/enable]  \
+  [get_pins RC_CG_HIER_INST16/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST2/enable]  \
+  [get_pins RC_CG_HIER_INST2/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST3/enable]  \
+  [get_pins RC_CG_HIER_INST3/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST4/enable]  \
+  [get_pins RC_CG_HIER_INST4/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST5/enable]  \
+  [get_pins RC_CG_HIER_INST5/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST6/enable]  \
+  [get_pins RC_CG_HIER_INST6/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST7/enable]  \
+  [get_pins RC_CG_HIER_INST7/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST8/enable]  \
+  [get_pins RC_CG_HIER_INST8/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST9/enable]  \
+  [get_pins RC_CG_HIER_INST9/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST10/enable]  \
+  [get_pins RC_CG_HIER_INST10/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST11/enable]  \
+  [get_pins RC_CG_HIER_INST11/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST12/enable]  \
+  [get_pins RC_CG_HIER_INST12/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST13/enable]  \
+  [get_pins RC_CG_HIER_INST13/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST14/enable]  \
+  [get_pins RC_CG_HIER_INST14/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST15/enable]  \
+  [get_pins RC_CG_HIER_INST15/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST16/enable]  \
+  [get_pins RC_CG_HIER_INST16/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST2/enable]  \
+  [get_pins RC_CG_HIER_INST2/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST3/enable]  \
+  [get_pins RC_CG_HIER_INST3/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST4/enable]  \
+  [get_pins RC_CG_HIER_INST4/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST5/enable]  \
+  [get_pins RC_CG_HIER_INST5/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST6/enable]  \
+  [get_pins RC_CG_HIER_INST6/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST7/enable]  \
+  [get_pins RC_CG_HIER_INST7/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST8/enable]  \
+  [get_pins RC_CG_HIER_INST8/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST9/enable]  \
+  [get_pins RC_CG_HIER_INST9/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST10/enable]  \
+  [get_pins RC_CG_HIER_INST10/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST11/enable]  \
+  [get_pins RC_CG_HIER_INST11/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST12/enable]  \
+  [get_pins RC_CG_HIER_INST12/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST13/enable]  \
+  [get_pins RC_CG_HIER_INST13/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST14/enable]  \
+  [get_pins RC_CG_HIER_INST14/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST15/enable]  \
+  [get_pins RC_CG_HIER_INST15/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST16/enable]  \
+  [get_pins RC_CG_HIER_INST16/RC_CGIC_INST/E] ]
 set_clock_gating_check -setup 0.0 
 set_input_delay -clock [get_clocks clk] -add_delay -max 0.18 [get_ports reset_n]
 set_input_delay -clock [get_clocks clk] -add_delay -max 0.18 [get_ports start]

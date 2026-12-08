@@ -1,6 +1,6 @@
 # ####################################################################
 
-#  Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Sun Dec 06 00:22:25 PST 2026
+#  Created by Genus(TM) Synthesis Solution 21.19-s055_1 on Mon Dec 07 17:07:41 PST 2026
 
 # ####################################################################
 
@@ -30,6 +30,19 @@ set_load -pin_load 0.002 [get_ports {result[3]}]
 set_load -pin_load 0.002 [get_ports {result[2]}]
 set_load -pin_load 0.002 [get_ports {result[1]}]
 set_load -pin_load 0.002 [get_ports {result[0]}]
+group_path -weight 1.000000 -name cg_enable_group_clk -through [list \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST0/enable]  \
+  [get_pins RC_CG_HIER_INST0/RC_CGIC_INST/E]  \
+  [get_pins RC_CG_HIER_INST1/enable]  \
+  [get_pins RC_CG_HIER_INST1/RC_CGIC_INST/E] ]
 set_clock_gating_check -setup 0.0 
 set_input_delay -clock [get_clocks clk] -add_delay -max 0.18 [get_ports reset_n]
 set_input_delay -clock [get_clocks clk] -add_delay -max 0.18 [get_ports start]

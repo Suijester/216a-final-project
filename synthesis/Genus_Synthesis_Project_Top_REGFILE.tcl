@@ -11,6 +11,7 @@ set LIB_PATH /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package
 
 set LIB_SLOW $LIB_PATH/N16ADFP_StdCellss0p72v125c.lib
 set LIB_FAST $LIB_PATH/N16ADFP_StdCellff0p88vm40c.lib
+set LIB_TYP $LIB_PATH/N16ADFP_StdCelltt0p8v25c.lib
 
 set LIB_IO /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package/Collaterals/IP/stdio/N16ADFP_StdIO/NLDM/N16ADFP_StdIOss0p72v1p62v125c.lib
 
@@ -18,7 +19,8 @@ set LIB_IO /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package/C
 # Use the Liberty files corresponding to your DC .db libraries.
 
 set_db init_lib_search_path [list $LIB_PATH /w/apps4/Synopsys/TSMC/CAD_TSMC-16-ADFP-FFC_Muse/Executable_Package/Collaterals/IP/stdio/N16ADFP_StdIO/NLDM/]
-set_db library [list $LIB_SLOW $LIB_FAST $LIB_IO]
+# set_db library [list $LIB_SLOW $LIB_FAST $LIB_IO]
+set_db library [list $LIB_TYP $LIB_IO]
 
 #------------------------------------------------------------------------------
 # 2. Read RTL and Elaborate
@@ -81,6 +83,9 @@ set_db auto_ungroup none
 
 # Area optimization
 # No explicit maximum area: optimize subject to timing constraints.
+
+# Clock gating enabled
+set_db lp_insert_clock_gating true
 
 #------------------------------------------------------------------------------
 # 5. Logic Synthesis
